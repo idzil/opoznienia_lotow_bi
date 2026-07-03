@@ -1,0 +1,10 @@
+.Rhistory
+.DS_Store
+Thumbs.db
+~*
+
+# Duże pliki binarne i pełny zbiór danych (ponad limit GitHub)
+*.pbix
+*.twbx
+dane/ready_flights.csv
+*.zip

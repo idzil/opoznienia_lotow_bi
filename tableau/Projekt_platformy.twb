@@ -1,0 +1,2437 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20261.26.0512.1636                               -->
+<workbook original-version='18.1' source-build='2026.1.2 (20261.26.0512.1636)' source-platform='win' version='18.1' xml:base='https://public.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location id='Projekt_platformy' path='/workbooks' revision='1.1' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='ready_flights+' inline='true' name='federated.1xsd14j1yor5t915mb8nd149pt10' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='ready_flights' name='textscan.0gp1rr41sbljc21ca1t2p1d56tk8'>
+            <connection class='textscan' directory='../dane' filename='ready_flights.csv' password='' server='' workgroup-auth-mode='as-is' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='textscan.0gp1rr41sbljc21ca1t2p1d56tk8' name='ready_flights.csv' table='[ready_flights#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='pl_PL'>
+              <column datatype='integer' name='YEAR' ordinal='0' />
+              <column datatype='integer' name='MONTH' ordinal='1' />
+              <column datatype='integer' name='DAY' ordinal='2' />
+              <column datatype='integer' name='DAY_OF_WEEK' ordinal='3' />
+              <column datatype='string' name='AIRLINE' ordinal='4' />
+              <column datatype='integer' name='FLIGHT_NUMBER' ordinal='5' />
+              <column datatype='string' name='TAIL_NUMBER' ordinal='6' />
+              <column datatype='string' name='ORIGIN_AIRPORT' ordinal='7' />
+              <column datatype='string' name='DESTINATION_AIRPORT' ordinal='8' />
+              <column datatype='integer' name='SCHEDULED_DEPARTURE' ordinal='9' />
+              <column datatype='integer' name='DEPARTURE_TIME' ordinal='10' />
+              <column datatype='integer' name='DEPARTURE_DELAY' ordinal='11' />
+              <column datatype='integer' name='TAXI_OUT' ordinal='12' />
+              <column datatype='integer' name='WHEELS_OFF' ordinal='13' />
+              <column datatype='integer' name='SCHEDULED_TIME' ordinal='14' />
+              <column datatype='integer' name='ELAPSED_TIME' ordinal='15' />
+              <column datatype='integer' name='AIR_TIME' ordinal='16' />
+              <column datatype='integer' name='DISTANCE' ordinal='17' />
+              <column datatype='integer' name='WHEELS_ON' ordinal='18' />
+              <column datatype='integer' name='TAXI_IN' ordinal='19' />
+              <column datatype='integer' name='SCHEDULED_ARRIVAL' ordinal='20' />
+              <column datatype='integer' name='ARRIVAL_TIME' ordinal='21' />
+              <column datatype='integer' name='ARRIVAL_DELAY' ordinal='22' />
+              <column datatype='integer' name='DIVERTED' ordinal='23' />
+              <column datatype='integer' name='CANCELLED' ordinal='24' />
+              <column datatype='string' name='CANCELLATION_REASON' ordinal='25' />
+              <column datatype='integer' name='AIR_SYSTEM_DELAY' ordinal='26' />
+              <column datatype='integer' name='SECURITY_DELAY' ordinal='27' />
+              <column datatype='integer' name='AIRLINE_DELAY' ordinal='28' />
+              <column datatype='integer' name='LATE_AIRCRAFT_DELAY' ordinal='29' />
+              <column datatype='integer' name='WEATHER_DELAY' ordinal='30' />
+            </columns>
+          </relation>
+          <relation connection='textscan.0gp1rr41sbljc21ca1t2p1d56tk8' name='ready_airlines.csv' table='[ready_airlines#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='pl_PL'>
+              <column datatype='string' name='IATA_CODE' ordinal='0' />
+              <column datatype='string' name='AIRLINE' ordinal='1' />
+            </columns>
+          </relation>
+          <relation connection='textscan.0gp1rr41sbljc21ca1t2p1d56tk8' name='ready_airports.csv1' table='[ready_airports#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='pl_PL'>
+              <column datatype='string' name='IATA_CODE' ordinal='0' />
+              <column datatype='string' name='AIRPORT' ordinal='1' />
+              <column datatype='string' name='CITY' ordinal='2' />
+              <column datatype='string' name='STATE' ordinal='3' />
+              <column datatype='string' name='STATE_NAME' ordinal='4' />
+              <column datatype='string' name='COUNTRY' ordinal='5' />
+              <column datatype='real' name='LATITUDE' ordinal='6' />
+              <column datatype='real' name='LONGITUDE' ordinal='7' />
+            </columns>
+          </relation>
+          <relation connection='textscan.0gp1rr41sbljc21ca1t2p1d56tk8' name='ready_airports.csv' table='[ready_airports#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='pl_PL'>
+              <column datatype='string' name='IATA_CODE' ordinal='0' />
+              <column datatype='string' name='AIRPORT' ordinal='1' />
+              <column datatype='string' name='CITY' ordinal='2' />
+              <column datatype='string' name='STATE' ordinal='3' />
+              <column datatype='string' name='STATE_NAME' ordinal='4' />
+              <column datatype='string' name='COUNTRY' ordinal='5' />
+              <column datatype='real' name='LATITUDE' ordinal='6' />
+              <column datatype='real' name='LONGITUDE' ordinal='7' />
+            </columns>
+          </relation>
+        </relation>
+        <cols>
+          <map key='[AIRLINE (ready_airlines.csv)]' value='[ready_airlines.csv].[AIRLINE]' />
+          <map key='[AIRLINE]' value='[ready_flights.csv].[AIRLINE]' />
+          <map key='[AIRLINE_DELAY]' value='[ready_flights.csv].[AIRLINE_DELAY]' />
+          <map key='[AIRPORT (ready_airports.csv1)]' value='[ready_airports.csv1].[AIRPORT]' />
+          <map key='[AIRPORT]' value='[ready_airports.csv].[AIRPORT]' />
+          <map key='[AIR_SYSTEM_DELAY]' value='[ready_flights.csv].[AIR_SYSTEM_DELAY]' />
+          <map key='[AIR_TIME]' value='[ready_flights.csv].[AIR_TIME]' />
+          <map key='[ARRIVAL_DELAY]' value='[ready_flights.csv].[ARRIVAL_DELAY]' />
+          <map key='[ARRIVAL_TIME]' value='[ready_flights.csv].[ARRIVAL_TIME]' />
+          <map key='[CANCELLATION_REASON]' value='[ready_flights.csv].[CANCELLATION_REASON]' />
+          <map key='[CANCELLED]' value='[ready_flights.csv].[CANCELLED]' />
+          <map key='[CITY (ready_airports.csv1)]' value='[ready_airports.csv1].[CITY]' />
+          <map key='[CITY]' value='[ready_airports.csv].[CITY]' />
+          <map key='[COUNTRY (ready_airports.csv1)]' value='[ready_airports.csv1].[COUNTRY]' />
+          <map key='[COUNTRY]' value='[ready_airports.csv].[COUNTRY]' />
+          <map key='[DAY]' value='[ready_flights.csv].[DAY]' />
+          <map key='[DAY_OF_WEEK]' value='[ready_flights.csv].[DAY_OF_WEEK]' />
+          <map key='[DEPARTURE_DELAY]' value='[ready_flights.csv].[DEPARTURE_DELAY]' />
+          <map key='[DEPARTURE_TIME]' value='[ready_flights.csv].[DEPARTURE_TIME]' />
+          <map key='[DESTINATION_AIRPORT]' value='[ready_flights.csv].[DESTINATION_AIRPORT]' />
+          <map key='[DISTANCE]' value='[ready_flights.csv].[DISTANCE]' />
+          <map key='[DIVERTED]' value='[ready_flights.csv].[DIVERTED]' />
+          <map key='[ELAPSED_TIME]' value='[ready_flights.csv].[ELAPSED_TIME]' />
+          <map key='[FLIGHT_NUMBER]' value='[ready_flights.csv].[FLIGHT_NUMBER]' />
+          <map key='[IATA_CODE (ready_airports.csv)]' value='[ready_airports.csv].[IATA_CODE]' />
+          <map key='[IATA_CODE (ready_airports.csv1)]' value='[ready_airports.csv1].[IATA_CODE]' />
+          <map key='[IATA_CODE]' value='[ready_airlines.csv].[IATA_CODE]' />
+          <map key='[LATE_AIRCRAFT_DELAY]' value='[ready_flights.csv].[LATE_AIRCRAFT_DELAY]' />
+          <map key='[LATITUDE (ready_airports.csv1)]' value='[ready_airports.csv1].[LATITUDE]' />
+          <map key='[LATITUDE]' value='[ready_airports.csv].[LATITUDE]' />
+          <map key='[LONGITUDE (ready_airports.csv1)]' value='[ready_airports.csv1].[LONGITUDE]' />
+          <map key='[LONGITUDE]' value='[ready_airports.csv].[LONGITUDE]' />
+          <map key='[MONTH]' value='[ready_flights.csv].[MONTH]' />
+          <map key='[ORIGIN_AIRPORT]' value='[ready_flights.csv].[ORIGIN_AIRPORT]' />
+          <map key='[SCHEDULED_ARRIVAL]' value='[ready_flights.csv].[SCHEDULED_ARRIVAL]' />
+          <map key='[SCHEDULED_DEPARTURE]' value='[ready_flights.csv].[SCHEDULED_DEPARTURE]' />
+          <map key='[SCHEDULED_TIME]' value='[ready_flights.csv].[SCHEDULED_TIME]' />
+          <map key='[SECURITY_DELAY]' value='[ready_flights.csv].[SECURITY_DELAY]' />
+          <map key='[STATE (ready_airports.csv1)]' value='[ready_airports.csv1].[STATE]' />
+          <map key='[STATE]' value='[ready_airports.csv].[STATE]' />
+          <map key='[STATE_NAME (ready_airports.csv1)]' value='[ready_airports.csv1].[STATE_NAME]' />
+          <map key='[STATE_NAME]' value='[ready_airports.csv].[STATE_NAME]' />
+          <map key='[TAIL_NUMBER]' value='[ready_flights.csv].[TAIL_NUMBER]' />
+          <map key='[TAXI_IN]' value='[ready_flights.csv].[TAXI_IN]' />
+          <map key='[TAXI_OUT]' value='[ready_flights.csv].[TAXI_OUT]' />
+          <map key='[WEATHER_DELAY]' value='[ready_flights.csv].[WEATHER_DELAY]' />
+          <map key='[WHEELS_OFF]' value='[ready_flights.csv].[WHEELS_OFF]' />
+          <map key='[WHEELS_ON]' value='[ready_flights.csv].[WHEELS_ON]' />
+          <map key='[YEAR]' value='[ready_flights.csv].[YEAR]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;binary&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;zł&quot;</attribute>
+              <attribute datatype='string' name='decimal-char'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;pl_PL&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+              <attribute datatype='string' name='thousands-char'>&quot; &quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[ready_airlines.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;binary&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;zł&quot;</attribute>
+              <attribute datatype='string' name='decimal-char'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;pl_PL&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+              <attribute datatype='string' name='thousands-char'>&quot; &quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[ready_airports.csv1]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;binary&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;zł&quot;</attribute>
+              <attribute datatype='string' name='decimal-char'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;pl_PL&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+              <attribute datatype='string' name='thousands-char'>&quot; &quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[ready_airports.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;binary&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;zł&quot;</attribute>
+              <attribute datatype='string' name='decimal-char'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;pl_PL&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+              <attribute datatype='string' name='thousands-char'>&quot; &quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>YEAR</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[YEAR]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>YEAR</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MONTH</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[MONTH]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>MONTH</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DAY</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[DAY]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>DAY</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DAY_OF_WEEK</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[DAY_OF_WEEK]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>DAY_OF_WEEK</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AIRLINE</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[AIRLINE]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>AIRLINE</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FLIGHT_NUMBER</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[FLIGHT_NUMBER]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>FLIGHT_NUMBER</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TAIL_NUMBER</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[TAIL_NUMBER]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>TAIL_NUMBER</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ORIGIN_AIRPORT</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ORIGIN_AIRPORT]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>ORIGIN_AIRPORT</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DESTINATION_AIRPORT</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DESTINATION_AIRPORT]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>DESTINATION_AIRPORT</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SCHEDULED_DEPARTURE</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[SCHEDULED_DEPARTURE]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>SCHEDULED_DEPARTURE</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DEPARTURE_TIME</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[DEPARTURE_TIME]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>DEPARTURE_TIME</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DEPARTURE_DELAY</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[DEPARTURE_DELAY]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>DEPARTURE_DELAY</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TAXI_OUT</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[TAXI_OUT]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>TAXI_OUT</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>WHEELS_OFF</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[WHEELS_OFF]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>WHEELS_OFF</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SCHEDULED_TIME</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[SCHEDULED_TIME]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>SCHEDULED_TIME</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ELAPSED_TIME</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[ELAPSED_TIME]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>ELAPSED_TIME</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AIR_TIME</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[AIR_TIME]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>AIR_TIME</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DISTANCE</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[DISTANCE]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>DISTANCE</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>WHEELS_ON</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[WHEELS_ON]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>WHEELS_ON</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TAXI_IN</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[TAXI_IN]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>TAXI_IN</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SCHEDULED_ARRIVAL</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[SCHEDULED_ARRIVAL]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>SCHEDULED_ARRIVAL</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ARRIVAL_TIME</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[ARRIVAL_TIME]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>ARRIVAL_TIME</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ARRIVAL_DELAY</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[ARRIVAL_DELAY]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>ARRIVAL_DELAY</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DIVERTED</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[DIVERTED]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>DIVERTED</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CANCELLED</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[CANCELLED]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>CANCELLED</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CANCELLATION_REASON</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[CANCELLATION_REASON]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>CANCELLATION_REASON</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AIR_SYSTEM_DELAY</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[AIR_SYSTEM_DELAY]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>AIR_SYSTEM_DELAY</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SECURITY_DELAY</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[SECURITY_DELAY]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>SECURITY_DELAY</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AIRLINE_DELAY</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[AIRLINE_DELAY]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>AIRLINE_DELAY</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LATE_AIRCRAFT_DELAY</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[LATE_AIRCRAFT_DELAY]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>LATE_AIRCRAFT_DELAY</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>WEATHER_DELAY</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[WEATHER_DELAY]</local-name>
+            <parent-name>[ready_flights.csv]</parent-name>
+            <remote-alias>WEATHER_DELAY</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>IATA_CODE</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[IATA_CODE]</local-name>
+            <parent-name>[ready_airlines.csv]</parent-name>
+            <remote-alias>IATA_CODE</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AIRLINE</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[AIRLINE (ready_airlines.csv)]</local-name>
+            <parent-name>[ready_airlines.csv]</parent-name>
+            <remote-alias>AIRLINE</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>IATA_CODE</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[IATA_CODE (ready_airports.csv1)]</local-name>
+            <parent-name>[ready_airports.csv1]</parent-name>
+            <remote-alias>IATA_CODE</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AIRPORT</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[AIRPORT (ready_airports.csv1)]</local-name>
+            <parent-name>[ready_airports.csv1]</parent-name>
+            <remote-alias>AIRPORT</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CITY</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[CITY (ready_airports.csv1)]</local-name>
+            <parent-name>[ready_airports.csv1]</parent-name>
+            <remote-alias>CITY</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>STATE</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[STATE (ready_airports.csv1)]</local-name>
+            <parent-name>[ready_airports.csv1]</parent-name>
+            <remote-alias>STATE</remote-alias>
+            <ordinal>36</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>STATE_NAME</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[STATE_NAME (ready_airports.csv1)]</local-name>
+            <parent-name>[ready_airports.csv1]</parent-name>
+            <remote-alias>STATE_NAME</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>COUNTRY</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[COUNTRY (ready_airports.csv1)]</local-name>
+            <parent-name>[ready_airports.csv1]</parent-name>
+            <remote-alias>COUNTRY</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LATITUDE</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[LATITUDE (ready_airports.csv1)]</local-name>
+            <parent-name>[ready_airports.csv1]</parent-name>
+            <remote-alias>LATITUDE</remote-alias>
+            <ordinal>39</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LONGITUDE</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[LONGITUDE (ready_airports.csv1)]</local-name>
+            <parent-name>[ready_airports.csv1]</parent-name>
+            <remote-alias>LONGITUDE</remote-alias>
+            <ordinal>40</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>IATA_CODE</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[IATA_CODE (ready_airports.csv)]</local-name>
+            <parent-name>[ready_airports.csv]</parent-name>
+            <remote-alias>IATA_CODE</remote-alias>
+            <ordinal>41</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AIRPORT</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[AIRPORT]</local-name>
+            <parent-name>[ready_airports.csv]</parent-name>
+            <remote-alias>AIRPORT</remote-alias>
+            <ordinal>42</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CITY</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[CITY]</local-name>
+            <parent-name>[ready_airports.csv]</parent-name>
+            <remote-alias>CITY</remote-alias>
+            <ordinal>43</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>STATE</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[STATE]</local-name>
+            <parent-name>[ready_airports.csv]</parent-name>
+            <remote-alias>STATE</remote-alias>
+            <ordinal>44</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>STATE_NAME</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[STATE_NAME]</local-name>
+            <parent-name>[ready_airports.csv]</parent-name>
+            <remote-alias>STATE_NAME</remote-alias>
+            <ordinal>45</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>COUNTRY</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[COUNTRY]</local-name>
+            <parent-name>[ready_airports.csv]</parent-name>
+            <remote-alias>COUNTRY</remote-alias>
+            <ordinal>46</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='binary' />
+            <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LATITUDE</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[LATITUDE]</local-name>
+            <parent-name>[ready_airports.csv]</parent-name>
+            <remote-alias>LATITUDE</remote-alias>
+            <ordinal>47</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LONGITUDE</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[LONGITUDE]</local-name>
+            <parent-name>[ready_airports.csv]</parent-name>
+            <remote-alias>LONGITUDE</remote-alias>
+            <ordinal>48</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[CITY (ready_airports.csv1)]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column datatype='string' name='[CITY]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column datatype='string' name='[COUNTRY (ready_airports.csv1)]' role='dimension' semantic-role='[Country].[ISO3166_2]' type='nominal' />
+      <column datatype='string' name='[COUNTRY]' role='dimension' semantic-role='[Country].[ISO3166_2]' type='nominal' />
+      <column caption='Flight Date' datatype='date' name='[Calculation_1683083935186944]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='MAKEDATE(INT([YEAR]), INT([MONTH]), INT([DAY]))' />
+      </column>
+      <column caption='Total Flights' datatype='integer' name='[Calculation_1683083935395841]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNT([FLIGHT_NUMBER])' />
+      </column>
+      <column caption='Cancelled Flights' datatype='integer' name='[Calculation_1683083935473666]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(INT([CANCELLED]))' />
+      </column>
+      <column caption='Diverted Flights' datatype='integer' name='[Calculation_1683083935539203]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(INT([DIVERTED]))' />
+      </column>
+      <column caption='Cancellation Rate' datatype='real' name='[Calculation_1683083935592452]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(INT([CANCELLED])) / COUNT([FLIGHT_NUMBER])' />
+      </column>
+      <column caption='Delayed Arrivals 15+' datatype='integer' name='[Calculation_1683083935776774]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(&#13;&#10;IF INT([CANCELLED]) = 0&#13;&#10;AND INT([DIVERTED]) = 0&#13;&#10;AND [ARRIVAL_DELAY] &gt; 15&#13;&#10;THEN 1 ELSE 0 END&#13;&#10;)' />
+      </column>
+      <column caption='Delay Rate 15+' datatype='real' name='[Calculation_1683083935846407]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1683083935776774] / [Calculation_1683083940741128]' />
+      </column>
+      <column caption='Completed Flights' datatype='integer' name='[Calculation_1683083940741128]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(&#13;&#10;IF INT([CANCELLED]) = 0 AND INT([DIVERTED]) = 0 THEN 1 ELSE 0 END&#13;&#10;)' />
+      </column>
+      <column caption='Diversion Rate' datatype='real' name='[Calculation_1683083940823049]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1683083935539203] / [Calculation_1683083935395841]' />
+      </column>
+      <column caption='On-Time Arrivals' datatype='integer' name='[Calculation_1683083940917258]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(&#13;&#10;IF INT([CANCELLED]) = 0&#13;&#10;AND INT([DIVERTED]) = 0&#13;&#10;AND [ARRIVAL_DELAY] &lt;= 15&#13;&#10;THEN 1 ELSE 0 END&#13;&#10;)' />
+      </column>
+      <column caption='On-Time Arrival Rate' datatype='real' name='[Calculation_1683083941019659]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1683083940917258] / [Calculation_1683083940741128]' />
+      </column>
+      <column caption='Delayed Arrivals 60+' datatype='integer' name='[Calculation_1683083941765134]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(&#13;&#10;IF INT([CANCELLED]) = 0&#13;&#10;AND INT([DIVERTED]) = 0&#13;&#10;AND [ARRIVAL_DELAY] &gt; 60&#13;&#10;THEN 1 ELSE 0 END&#13;&#10;)' />
+      </column>
+      <column caption='Delayed Arrivals 120+' datatype='integer' name='[Calculation_1683083941834767]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(&#13;&#10;IF INT([CANCELLED]) = 0&#13;&#10;AND INT([DIVERTED]) = 0&#13;&#10;AND [ARRIVAL_DELAY] &gt; 120&#13;&#10;THEN 1 ELSE 0 END&#13;&#10;)' />
+      </column>
+      <column caption='Delay Rate 60+' datatype='real' name='[Calculation_1683084038017040]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1683083941765134] / [Calculation_1683083940741128]' />
+      </column>
+      <column caption='Critical Delay Rate 120+' datatype='real' name='[Calculation_1683084038090769]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1683083941834767] / [Calculation_1683083940741128]' />
+      </column>
+      <column caption='On-Time Departures' datatype='integer' name='[Calculation_1683084038160402]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(&#13;&#10;IF INT([CANCELLED]) = 0&#13;&#10;AND INT([DIVERTED]) = 0&#13;&#10;AND [DEPARTURE_DELAY] &lt;= 15&#13;&#10;THEN 1 ELSE 0 END&#13;&#10;)' />
+      </column>
+      <column caption='On-Time Departure Rate' datatype='real' name='[Calculation_1683084038348820]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1683084038160402] / [Calculation_1683083940741128]' />
+      </column>
+      <column datatype='integer' name='[DAY]' role='dimension' type='quantitative' />
+      <column datatype='integer' name='[DAY_OF_WEEK]' role='dimension' type='quantitative' />
+      <column datatype='integer' name='[FLIGHT_NUMBER]' role='dimension' type='ordinal' />
+      <column aggregation='Avg' datatype='real' name='[LATITUDE (ready_airports.csv1)]' role='measure' semantic-role='[Geographical].[Latitude]' type='quantitative' />
+      <column aggregation='Avg' datatype='real' name='[LATITUDE]' role='measure' semantic-role='[Geographical].[Latitude]' type='quantitative' />
+      <column aggregation='Avg' datatype='real' name='[LONGITUDE (ready_airports.csv1)]' role='measure' semantic-role='[Geographical].[Longitude]' type='quantitative' />
+      <column aggregation='Avg' datatype='real' name='[LONGITUDE]' role='measure' semantic-role='[Geographical].[Longitude]' type='quantitative' />
+      <column datatype='integer' name='[MONTH]' role='dimension' type='quantitative' />
+      <column datatype='string' name='[STATE (ready_airports.csv1)]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column datatype='string' name='[STATE]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column datatype='string' name='[STATE_NAME (ready_airports.csv1)]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column datatype='string' name='[STATE_NAME]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column datatype='integer' name='[YEAR]' role='dimension' type='quantitative' />
+      <column caption='ready_airlines.csv' datatype='table' name='[__tableau_internal_object_id__].[ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06]' role='measure' type='quantitative' />
+      <column caption='destination_ready_airports.csv' datatype='table' name='[__tableau_internal_object_id__].[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]' role='measure' type='quantitative' />
+      <column caption='origin_ready_airports.csv' datatype='table' name='[__tableau_internal_object_id__].[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]' role='measure' type='quantitative' />
+      <column caption='ready_flights.csv' datatype='table' name='[__tableau_internal_object_id__].[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]' role='measure' type='quantitative' />
+      <drill-paths>
+        <drill-path name='Destination Location Hierarchy'>
+          <field>[COUNTRY (ready_airports.csv1)]</field>
+          <field>[STATE_NAME (ready_airports.csv1)]</field>
+          <field>[CITY (ready_airports.csv1)]</field>
+          <field>[AIRPORT (ready_airports.csv1)]</field>
+        </drill-path>
+        <drill-path name='Origin Location Hierarchy'>
+          <field>[COUNTRY]</field>
+          <field>[STATE_NAME]</field>
+          <field>[CITY]</field>
+          <field>[AIRPORT]</field>
+        </drill-path>
+        <drill-path name='YEAR, MONTH, DATE'>
+          <field>[YEAR]</field>
+          <field>[MONTH]</field>
+          <field>[DAY]</field>
+        </drill-path>
+      </drill-paths>
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' object-id='' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='C:/Users/Idzi/AppData/Local/Temp/TableauTemp/#TableauTemp_0ucme7n071trce1b5c0a60mjjg70.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='05/28/2026 01:38:53 PM' username='tableau_internal_user'>
+          <relation type='collection'>
+            <relation name='ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A' table='[Extract].[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]' type='table' />
+            <relation name='ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06' table='[Extract].[ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06]' type='table' />
+            <relation name='ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216' table='[Extract].[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]' type='table' />
+            <relation name='ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE' table='[Extract].[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]' type='table' />
+          </relation>
+          <cols>
+            <map key='[AIRLINE (ready_airlines.csv)]' value='[ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06].[AIRLINE]' />
+            <map key='[AIRLINE]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[AIRLINE]' />
+            <map key='[AIRLINE_DELAY]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[AIRLINE_DELAY]' />
+            <map key='[AIRPORT (ready_airports.csv1)]' value='[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216].[AIRPORT]' />
+            <map key='[AIRPORT]' value='[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE].[AIRPORT]' />
+            <map key='[AIR_SYSTEM_DELAY]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[AIR_SYSTEM_DELAY]' />
+            <map key='[AIR_TIME]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[AIR_TIME]' />
+            <map key='[ARRIVAL_DELAY]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[ARRIVAL_DELAY]' />
+            <map key='[ARRIVAL_TIME]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[ARRIVAL_TIME]' />
+            <map key='[CANCELLATION_REASON]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[CANCELLATION_REASON]' />
+            <map key='[CANCELLED]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[CANCELLED]' />
+            <map key='[CITY (ready_airports.csv1)]' value='[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216].[CITY]' />
+            <map key='[CITY]' value='[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE].[CITY]' />
+            <map key='[COUNTRY (ready_airports.csv1)]' value='[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216].[COUNTRY]' />
+            <map key='[COUNTRY]' value='[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE].[COUNTRY]' />
+            <map key='[DAY]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[DAY]' />
+            <map key='[DAY_OF_WEEK]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[DAY_OF_WEEK]' />
+            <map key='[DEPARTURE_DELAY]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[DEPARTURE_DELAY]' />
+            <map key='[DEPARTURE_TIME]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[DEPARTURE_TIME]' />
+            <map key='[DESTINATION_AIRPORT]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[DESTINATION_AIRPORT]' />
+            <map key='[DISTANCE]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[DISTANCE]' />
+            <map key='[DIVERTED]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[DIVERTED]' />
+            <map key='[ELAPSED_TIME]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[ELAPSED_TIME]' />
+            <map key='[FLIGHT_NUMBER]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[FLIGHT_NUMBER]' />
+            <map key='[IATA_CODE (ready_airports.csv)]' value='[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE].[IATA_CODE]' />
+            <map key='[IATA_CODE (ready_airports.csv1)]' value='[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216].[IATA_CODE]' />
+            <map key='[IATA_CODE]' value='[ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06].[IATA_CODE]' />
+            <map key='[LATE_AIRCRAFT_DELAY]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[LATE_AIRCRAFT_DELAY]' />
+            <map key='[LATITUDE (ready_airports.csv1)]' value='[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216].[LATITUDE]' />
+            <map key='[LATITUDE]' value='[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE].[LATITUDE]' />
+            <map key='[LONGITUDE (ready_airports.csv1)]' value='[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216].[LONGITUDE]' />
+            <map key='[LONGITUDE]' value='[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE].[LONGITUDE]' />
+            <map key='[MONTH]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[MONTH]' />
+            <map key='[ORIGIN_AIRPORT]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[ORIGIN_AIRPORT]' />
+            <map key='[SCHEDULED_ARRIVAL]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[SCHEDULED_ARRIVAL]' />
+            <map key='[SCHEDULED_DEPARTURE]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[SCHEDULED_DEPARTURE]' />
+            <map key='[SCHEDULED_TIME]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[SCHEDULED_TIME]' />
+            <map key='[SECURITY_DELAY]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[SECURITY_DELAY]' />
+            <map key='[STATE (ready_airports.csv1)]' value='[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216].[STATE]' />
+            <map key='[STATE]' value='[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE].[STATE]' />
+            <map key='[STATE_NAME (ready_airports.csv1)]' value='[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216].[STATE_NAME]' />
+            <map key='[STATE_NAME]' value='[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE].[STATE_NAME]' />
+            <map key='[TAIL_NUMBER]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[TAIL_NUMBER]' />
+            <map key='[TAXI_IN]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[TAXI_IN]' />
+            <map key='[TAXI_OUT]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[TAXI_OUT]' />
+            <map key='[WEATHER_DELAY]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[WEATHER_DELAY]' />
+            <map key='[WHEELS_OFF]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[WHEELS_OFF]' />
+            <map key='[WHEELS_ON]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[WHEELS_ON]' />
+            <map key='[YEAR]' value='[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A].[YEAR]' />
+          </cols>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>YEAR</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[YEAR]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>YEAR</remote-alias>
+              <ordinal>0</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>MONTH</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[MONTH]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>MONTH</remote-alias>
+              <ordinal>1</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>DAY</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[DAY]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>DAY</remote-alias>
+              <ordinal>2</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>31</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>DAY_OF_WEEK</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[DAY_OF_WEEK]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>DAY_OF_WEEK</remote-alias>
+              <ordinal>3</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>AIRLINE</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[AIRLINE]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>AIRLINE</remote-alias>
+              <ordinal>4</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>14</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>FLIGHT_NUMBER</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[FLIGHT_NUMBER]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>FLIGHT_NUMBER</remote-alias>
+              <ordinal>5</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>16054</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>TAIL_NUMBER</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[TAIL_NUMBER]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>TAIL_NUMBER</remote-alias>
+              <ordinal>6</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>7940</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ORIGIN_AIRPORT</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ORIGIN_AIRPORT]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>ORIGIN_AIRPORT</remote-alias>
+              <ordinal>7</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>436</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>DESTINATION_AIRPORT</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[DESTINATION_AIRPORT]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>DESTINATION_AIRPORT</remote-alias>
+              <ordinal>8</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>480</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>SCHEDULED_DEPARTURE</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[SCHEDULED_DEPARTURE]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>SCHEDULED_DEPARTURE</remote-alias>
+              <ordinal>9</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1944</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>DEPARTURE_TIME</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[DEPARTURE_TIME]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>DEPARTURE_TIME</remote-alias>
+              <ordinal>10</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1945</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>DEPARTURE_DELAY</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[DEPARTURE_DELAY]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>DEPARTURE_DELAY</remote-alias>
+              <ordinal>11</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>892</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>TAXI_OUT</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[TAXI_OUT]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>TAXI_OUT</remote-alias>
+              <ordinal>12</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>192</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>WHEELS_OFF</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[WHEELS_OFF]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>WHEELS_OFF</remote-alias>
+              <ordinal>13</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1924</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>SCHEDULED_TIME</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[SCHEDULED_TIME]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>SCHEDULED_TIME</remote-alias>
+              <ordinal>14</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>700</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ELAPSED_TIME</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[ELAPSED_TIME]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>ELAPSED_TIME</remote-alias>
+              <ordinal>15</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>916</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>AIR_TIME</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[AIR_TIME]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>AIR_TIME</remote-alias>
+              <ordinal>16</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>859</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>DISTANCE</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[DISTANCE]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>DISTANCE</remote-alias>
+              <ordinal>17</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2087</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>WHEELS_ON</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[WHEELS_ON]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>WHEELS_ON</remote-alias>
+              <ordinal>18</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2221</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>TAXI_IN</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[TAXI_IN]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>TAXI_IN</remote-alias>
+              <ordinal>19</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>109</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>SCHEDULED_ARRIVAL</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[SCHEDULED_ARRIVAL]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>SCHEDULED_ARRIVAL</remote-alias>
+              <ordinal>20</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1967</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ARRIVAL_TIME</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[ARRIVAL_TIME]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>ARRIVAL_TIME</remote-alias>
+              <ordinal>21</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2083</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ARRIVAL_DELAY</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[ARRIVAL_DELAY]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>ARRIVAL_DELAY</remote-alias>
+              <ordinal>22</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>965</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>DIVERTED</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[DIVERTED]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>DIVERTED</remote-alias>
+              <ordinal>23</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>CANCELLED</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[CANCELLED]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>CANCELLED</remote-alias>
+              <ordinal>24</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>CANCELLATION_REASON</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[CANCELLATION_REASON]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>CANCELLATION_REASON</remote-alias>
+              <ordinal>25</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>AIR_SYSTEM_DELAY</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[AIR_SYSTEM_DELAY]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>AIR_SYSTEM_DELAY</remote-alias>
+              <ordinal>26</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>451</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>SECURITY_DELAY</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[SECURITY_DELAY]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>SECURITY_DELAY</remote-alias>
+              <ordinal>27</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3007</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>AIRLINE_DELAY</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[AIRLINE_DELAY]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>AIRLINE_DELAY</remote-alias>
+              <ordinal>28</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>660</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>LATE_AIRCRAFT_DELAY</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[LATE_AIRCRAFT_DELAY]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>LATE_AIRCRAFT_DELAY</remote-alias>
+              <ordinal>29</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>577</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>WEATHER_DELAY</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[WEATHER_DELAY]</local-name>
+              <parent-name>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</parent-name>
+              <remote-alias>WEATHER_DELAY</remote-alias>
+              <ordinal>30</ordinal>
+              <family>ready_flights.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>374</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>IATA_CODE</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[IATA_CODE]</local-name>
+              <parent-name>[ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06]</parent-name>
+              <remote-alias>IATA_CODE</remote-alias>
+              <ordinal>31</ordinal>
+              <family>ready_airlines.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>14</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>AIRLINE</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[AIRLINE (ready_airlines.csv)]</local-name>
+              <parent-name>[ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06]</parent-name>
+              <remote-alias>AIRLINE</remote-alias>
+              <ordinal>32</ordinal>
+              <family>ready_airlines.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>14</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>IATA_CODE</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[IATA_CODE (ready_airports.csv1)]</local-name>
+              <parent-name>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</parent-name>
+              <remote-alias>IATA_CODE</remote-alias>
+              <ordinal>33</ordinal>
+              <family>ready_airports.csv1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>322</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>AIRPORT</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[AIRPORT (ready_airports.csv1)]</local-name>
+              <parent-name>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</parent-name>
+              <remote-alias>AIRPORT</remote-alias>
+              <ordinal>34</ordinal>
+              <family>ready_airports.csv1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>322</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>CITY</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[CITY (ready_airports.csv1)]</local-name>
+              <parent-name>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</parent-name>
+              <remote-alias>CITY</remote-alias>
+              <ordinal>35</ordinal>
+              <family>ready_airports.csv1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>308</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>STATE</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[STATE (ready_airports.csv1)]</local-name>
+              <parent-name>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</parent-name>
+              <remote-alias>STATE</remote-alias>
+              <ordinal>36</ordinal>
+              <family>ready_airports.csv1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>54</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>STATE_NAME</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[STATE_NAME (ready_airports.csv1)]</local-name>
+              <parent-name>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</parent-name>
+              <remote-alias>STATE_NAME</remote-alias>
+              <ordinal>37</ordinal>
+              <family>ready_airports.csv1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>54</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>COUNTRY</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[COUNTRY (ready_airports.csv1)]</local-name>
+              <parent-name>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</parent-name>
+              <remote-alias>COUNTRY</remote-alias>
+              <ordinal>38</ordinal>
+              <family>ready_airports.csv1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>LATITUDE</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[LATITUDE (ready_airports.csv1)]</local-name>
+              <parent-name>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</parent-name>
+              <remote-alias>LATITUDE</remote-alias>
+              <ordinal>39</ordinal>
+              <family>ready_airports.csv1</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>322</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>LONGITUDE</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[LONGITUDE (ready_airports.csv1)]</local-name>
+              <parent-name>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</parent-name>
+              <remote-alias>LONGITUDE</remote-alias>
+              <ordinal>40</ordinal>
+              <family>ready_airports.csv1</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>322</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>IATA_CODE</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[IATA_CODE (ready_airports.csv)]</local-name>
+              <parent-name>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</parent-name>
+              <remote-alias>IATA_CODE</remote-alias>
+              <ordinal>41</ordinal>
+              <family>ready_airports.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>322</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>AIRPORT</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[AIRPORT]</local-name>
+              <parent-name>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</parent-name>
+              <remote-alias>AIRPORT</remote-alias>
+              <ordinal>42</ordinal>
+              <family>ready_airports.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>322</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>CITY</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[CITY]</local-name>
+              <parent-name>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</parent-name>
+              <remote-alias>CITY</remote-alias>
+              <ordinal>43</ordinal>
+              <family>ready_airports.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>308</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>STATE</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[STATE]</local-name>
+              <parent-name>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</parent-name>
+              <remote-alias>STATE</remote-alias>
+              <ordinal>44</ordinal>
+              <family>ready_airports.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>54</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>STATE_NAME</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[STATE_NAME]</local-name>
+              <parent-name>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</parent-name>
+              <remote-alias>STATE_NAME</remote-alias>
+              <ordinal>45</ordinal>
+              <family>ready_airports.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>54</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>COUNTRY</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[COUNTRY]</local-name>
+              <parent-name>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</parent-name>
+              <remote-alias>COUNTRY</remote-alias>
+              <ordinal>46</ordinal>
+              <family>ready_airports.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>LATITUDE</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[LATITUDE]</local-name>
+              <parent-name>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</parent-name>
+              <remote-alias>LATITUDE</remote-alias>
+              <ordinal>47</ordinal>
+              <family>ready_airports.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>322</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>LONGITUDE</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[LONGITUDE]</local-name>
+              <parent-name>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</parent-name>
+              <remote-alias>LONGITUDE</remote-alias>
+              <ordinal>48</ordinal>
+              <family>ready_airports.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>322</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Poland&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <object-graph>
+        <objects>
+          <object caption='ready_airlines.csv' id='ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06'>
+            <properties context=''>
+              <relation connection='textscan.0gp1rr41sbljc21ca1t2p1d56tk8' name='ready_airlines.csv' table='[ready_airlines#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='pl_PL'>
+                  <column datatype='string' name='IATA_CODE' ordinal='0' />
+                  <column datatype='string' name='AIRLINE' ordinal='1' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06' table='[Extract].[ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06]' type='table' />
+            </properties>
+          </object>
+          <object caption='destination_ready_airports.csv' id='ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216'>
+            <properties context=''>
+              <relation connection='textscan.0gp1rr41sbljc21ca1t2p1d56tk8' name='ready_airports.csv1' table='[ready_airports#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='pl_PL'>
+                  <column datatype='string' name='IATA_CODE' ordinal='0' />
+                  <column datatype='string' name='AIRPORT' ordinal='1' />
+                  <column datatype='string' name='CITY' ordinal='2' />
+                  <column datatype='string' name='STATE' ordinal='3' />
+                  <column datatype='string' name='STATE_NAME' ordinal='4' />
+                  <column datatype='string' name='COUNTRY' ordinal='5' />
+                  <column datatype='real' name='LATITUDE' ordinal='6' />
+                  <column datatype='real' name='LONGITUDE' ordinal='7' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216' table='[Extract].[ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216]' type='table' />
+            </properties>
+          </object>
+          <object caption='origin_ready_airports.csv' id='ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE'>
+            <properties context=''>
+              <relation connection='textscan.0gp1rr41sbljc21ca1t2p1d56tk8' name='ready_airports.csv' table='[ready_airports#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='pl_PL'>
+                  <column datatype='string' name='IATA_CODE' ordinal='0' />
+                  <column datatype='string' name='AIRPORT' ordinal='1' />
+                  <column datatype='string' name='CITY' ordinal='2' />
+                  <column datatype='string' name='STATE' ordinal='3' />
+                  <column datatype='string' name='STATE_NAME' ordinal='4' />
+                  <column datatype='string' name='COUNTRY' ordinal='5' />
+                  <column datatype='real' name='LATITUDE' ordinal='6' />
+                  <column datatype='real' name='LONGITUDE' ordinal='7' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE' table='[Extract].[ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE]' type='table' />
+            </properties>
+          </object>
+          <object caption='ready_flights.csv' id='ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A'>
+            <properties context=''>
+              <relation connection='textscan.0gp1rr41sbljc21ca1t2p1d56tk8' name='ready_flights.csv' table='[ready_flights#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='pl_PL'>
+                  <column datatype='integer' name='YEAR' ordinal='0' />
+                  <column datatype='integer' name='MONTH' ordinal='1' />
+                  <column datatype='integer' name='DAY' ordinal='2' />
+                  <column datatype='integer' name='DAY_OF_WEEK' ordinal='3' />
+                  <column datatype='string' name='AIRLINE' ordinal='4' />
+                  <column datatype='integer' name='FLIGHT_NUMBER' ordinal='5' />
+                  <column datatype='string' name='TAIL_NUMBER' ordinal='6' />
+                  <column datatype='string' name='ORIGIN_AIRPORT' ordinal='7' />
+                  <column datatype='string' name='DESTINATION_AIRPORT' ordinal='8' />
+                  <column datatype='integer' name='SCHEDULED_DEPARTURE' ordinal='9' />
+                  <column datatype='integer' name='DEPARTURE_TIME' ordinal='10' />
+                  <column datatype='integer' name='DEPARTURE_DELAY' ordinal='11' />
+                  <column datatype='integer' name='TAXI_OUT' ordinal='12' />
+                  <column datatype='integer' name='WHEELS_OFF' ordinal='13' />
+                  <column datatype='integer' name='SCHEDULED_TIME' ordinal='14' />
+                  <column datatype='integer' name='ELAPSED_TIME' ordinal='15' />
+                  <column datatype='integer' name='AIR_TIME' ordinal='16' />
+                  <column datatype='integer' name='DISTANCE' ordinal='17' />
+                  <column datatype='integer' name='WHEELS_ON' ordinal='18' />
+                  <column datatype='integer' name='TAXI_IN' ordinal='19' />
+                  <column datatype='integer' name='SCHEDULED_ARRIVAL' ordinal='20' />
+                  <column datatype='integer' name='ARRIVAL_TIME' ordinal='21' />
+                  <column datatype='integer' name='ARRIVAL_DELAY' ordinal='22' />
+                  <column datatype='integer' name='DIVERTED' ordinal='23' />
+                  <column datatype='integer' name='CANCELLED' ordinal='24' />
+                  <column datatype='string' name='CANCELLATION_REASON' ordinal='25' />
+                  <column datatype='integer' name='AIR_SYSTEM_DELAY' ordinal='26' />
+                  <column datatype='integer' name='SECURITY_DELAY' ordinal='27' />
+                  <column datatype='integer' name='AIRLINE_DELAY' ordinal='28' />
+                  <column datatype='integer' name='LATE_AIRCRAFT_DELAY' ordinal='29' />
+                  <column datatype='integer' name='WEATHER_DELAY' ordinal='30' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A' table='[Extract].[ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A]' type='table' />
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[AIRLINE]' />
+              <expression op='[IATA_CODE]' />
+            </expression>
+            <first-end-point object-id='ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A' />
+            <second-end-point object-id='ready_airlines.csv_0712E68BBDB44F3387AAC809F1938B06' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[DESTINATION_AIRPORT]' />
+              <expression op='[IATA_CODE (ready_airports.csv1)]' />
+            </expression>
+            <first-end-point object-id='ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A' />
+            <second-end-point object-id='ready_airports.csv_50791B9EE0A24AEE903A4D7CDAB26216' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[ORIGIN_AIRPORT]' />
+              <expression op='[IATA_CODE (ready_airports.csv)]' />
+            </expression>
+            <first-end-point object-id='ready_flights.csv_A58B3857ABA2460FBB5AA122EB77514A' />
+            <second-end-point object-id='ready_airports.csv_5D1E0D559068472F9D6B064F9B4DB1EE' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Sheet 1'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ready_flights+' name='federated.1xsd14j1yor5t915mb8nd149pt10' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1xsd14j1yor5t915mb8nd149pt10'>
+            <column datatype='string' name='[AIRLINE (ready_airlines.csv)]' role='dimension' type='nominal' />
+            <column caption='Total Flights' datatype='integer' name='[Calculation_1683083935395841]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNT([FLIGHT_NUMBER])' />
+            </column>
+            <column datatype='integer' name='[FLIGHT_NUMBER]' role='dimension' type='ordinal' />
+            <column-instance column='[AIRLINE (ready_airlines.csv)]' derivation='None' name='[none:AIRLINE (ready_airlines.csv):nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1683083935395841]' derivation='User' name='[usr:Calculation_1683083935395841:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>[federated.1xsd14j1yor5t915mb8nd149pt10].[none:AIRLINE (ready_airlines.csv):nk]</rows>
+        <cols>[federated.1xsd14j1yor5t915mb8nd149pt10].[usr:Calculation_1683083935395841:qk]</cols>
+      </table>
+      <simple-id uuid='{73B67953-11C1-43F4-8A8D-A4BCFEFA6B81}' />
+    </worksheet>
+    <worksheet name='Sheet 2'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ready_flights+' name='federated.1xsd14j1yor5t915mb8nd149pt10' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1xsd14j1yor5t915mb8nd149pt10'>
+            <column caption='Total Flights' datatype='integer' name='[Calculation_1683083935395841]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNT([FLIGHT_NUMBER])' />
+            </column>
+            <column datatype='integer' name='[FLIGHT_NUMBER]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[STATE_NAME (ready_airports.csv1)]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[STATE_NAME (ready_airports.csv1)]' derivation='None' name='[none:STATE_NAME (ready_airports.csv1):nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1683083935395841]' derivation='User' name='[usr:Calculation_1683083935395841:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>[federated.1xsd14j1yor5t915mb8nd149pt10].[none:STATE_NAME (ready_airports.csv1):nk]</rows>
+        <cols>[federated.1xsd14j1yor5t915mb8nd149pt10].[usr:Calculation_1683083935395841:qk]</cols>
+      </table>
+      <simple-id uuid='{0814F8F4-3B49-49F1-B60D-E1C5C014AE64}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' name='Sheet 1'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1xsd14j1yor5t915mb8nd149pt10].[none:AIRLINE (ready_airlines.csv):nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{3F6A3E61-2D13-4DA3-926B-93DBDF2268E4}' />
+    </window>
+    <window class='worksheet' maximized='true' name='Sheet 2'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <selection-collection>
+          <tuple-selection>
+            <tuple-reference>
+              <tuple-descriptor>
+                <pane-descriptor>
+                  <x-fields>
+                    <field>[federated.1xsd14j1yor5t915mb8nd149pt10].[usr:Calculation_1683083935395841:qk]</field>
+                  </x-fields>
+                  <y-fields>
+                    <field>[federated.1xsd14j1yor5t915mb8nd149pt10].[none:STATE_NAME (ready_airports.csv1):nk]</field>
+                  </y-fields>
+                </pane-descriptor>
+                <columns>
+                  <field>[federated.1xsd14j1yor5t915mb8nd149pt10].[none:STATE_NAME (ready_airports.csv1):nk]</field>
+                  <field>[federated.1xsd14j1yor5t915mb8nd149pt10].[usr:Calculation_1683083935395841:qk]</field>
+                </columns>
+              </tuple-descriptor>
+              <tuple>
+                <value>&quot;Illinois&quot;</value>
+                <value>418264</value>
+              </tuple>
+            </tuple-reference>
+          </tuple-selection>
+        </selection-collection>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1xsd14j1yor5t915mb8nd149pt10].[none:STATE:nk]</field>
+            <field>[federated.1xsd14j1yor5t915mb8nd149pt10].[none:STATE_NAME (ready_airports.csv1):nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{6784482B-7E52-42BF-95A3-1A42DC81425B}' />
+    </window>
+  </windows>
+  <thumbnails>
+    <thumbnail height='192' name='Sheet 1' width='192'>
+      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
+      gg==
+    </thumbnail>
+    <thumbnail height='192' name='Sheet 2' width='192'>
+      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
+      RK5CYII=
+    </thumbnail>
+  </thumbnails>
+</workbook>
