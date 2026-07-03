@@ -72,3 +72,8 @@ W repozytorium jest **próbka** `ready_flights_sample.csv` (5 000 wierszy) do we
 ## Autor
 
 Idzi Łopatniuk — [portfolio](https://idzil.github.io) · [GitHub](https://github.com/idzil)
+
+Maksym Dunajewski
+
+Marcel Gołąb
+
