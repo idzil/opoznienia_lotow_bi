@@ -59,7 +59,7 @@ Plik `.pbix` jest zbyt duży na GitHub (~135 MB). Zobacz `powerbi/README.md`.
 ### Pełne dane (`ready_flights.csv`)
 
 Plik nie jest w repozytorium ze względu na rozmiar. Opcje:
-1. Użyj własnej kopii po ETL z projektu studiów, lub
+1. Użyj własnej kopii po ETL, lub
 2. Pobierz zbiór z Kaggle i przygotuj kolumny zgodnie ze schematem w `ready_flights_sample.csv`.
 
 W repozytorium jest **próbka** `ready_flights_sample.csv` (5 000 wierszy) do weryfikacji struktury.
