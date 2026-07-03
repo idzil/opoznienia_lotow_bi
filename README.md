@@ -69,7 +69,7 @@ W repozytorium jest **próbka** `ready_flights_sample.csv` (5 000 wierszy) do we
 - [Prezentacja HTML](Raporty/prezentacja.html) — pełna dokumentacja: ETL, model, miary, dashboardy
 - [Raport PDF](Raporty/czesc_opisowa_opoznienia_lotow.pdf) — część opisowa
 
-## Autor
+## Autorzy
 
 Idzi Łopatniuk — [portfolio](https://idzil.github.io) · [GitHub](https://github.com/idzil)
 
